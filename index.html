@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/director.css?v=free-playground-20261004-6">
-  <script src="/app.js?v=cinematic-20260927-1" defer></script>
+  <link rel="stylesheet" href="/director.css?v=homepage-bob-20261119-1">
+  <script src="/app.js?v=homepage-bob-20261119-1" defer></script>
   <script data-goatcounter="https://barcanto.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -40,12 +40,33 @@
       <div class="hero-veil" aria-hidden="true"></div>
       <div class="hero-content">
         <a class="free-playground-btn" href="/playground/"><span class="fp-label">FREE Playground</span><span class="fp-trail"><span class="fp-click">click here</span> <span aria-hidden="true">↗</span></span></a>
-        <p class="eyebrow">A new way to make a film <span class="eyebrow-rule" aria-hidden="true"></span> Private preview</p>
-        <h1 id="hero-title">Imagine it.<br><em>Make it yours.</em></h1>
-        <p class="hero-lead">A filmmaking space led by your vision. Build the world, direct each scene, and choose the moments that make the final cut.</p>
-        <div class="hero-actions">
-          <a class="button button-light" href="#experience">Explore Barcanto <span aria-hidden="true">↗</span></a>
-          <a class="button button-outline" href="#preview">Request a preview</a>
+        <section class="bob-studio" aria-labelledby="bob-title">
+          <header class="bob-heading">
+            <img src="/assets/images/barcanto-b-header-cutout-20260929.png" alt="" width="48" height="48">
+            <div><p class="bob-role">Barcanto film director</p><h2 id="bob-title">Plan a film with Bob</h2></div>
+          </header>
+          <div class="bob-connect" id="bob-connect" hidden>
+            <p role="status" id="bob-status">Connecting to Bob’s studio…</p>
+            <button type="button" id="bob-retry" hidden>Try again</button>
+          </div>
+          <iframe id="bob-frame" title="Plan a video with Bob" data-src="https://pilot.barcanto.ai/bob/homepage" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" hidden></iframe>
+          <details class="bob-draft" id="bob-draft" hidden>
+            <summary>Film idea scratchpad</summary>
+            <p>Your draft stays on this page. Download a copy to keep it.</p>
+            <label for="bob-idea">What happens in your film?</label>
+            <textarea id="bob-idea" rows="3" placeholder="A person, a place, a moment…"></textarea>
+            <button type="button" id="bob-download" disabled>Download my brief</button>
+          </details>
+          <noscript><p class="bob-no-script">Turn on JavaScript to connect to Bob.</p></noscript>
+        </section>
+        <div class="hero-intro">
+          <p class="eyebrow">A new way to make a film <span class="eyebrow-rule" aria-hidden="true"></span> Private preview</p>
+          <h1 id="hero-title">Imagine it.<br><em>Make it yours.</em></h1>
+          <p class="hero-lead">A filmmaking space led by your vision. Build the world, direct each scene, and choose the moments that make the final cut.</p>
+          <div class="hero-actions">
+            <a class="button button-light" href="#experience">Explore Barcanto <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="#preview">Request a preview</a>
+          </div>
         </div>
       </div>
       <div class="hero-caption"><span>01 / 04</span><span>From first idea to final frame</span><span>Scroll to explore <b aria-hidden="true">↓</b></span></div>
