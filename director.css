@@ -273,10 +273,10 @@ figcaption p { color: #c4cfc8; }
 .sample-viewer video {
   display: block;
   width: auto;
-  height: min(calc(95vh - 60px), calc(93vw * 16 / 9));
-  height: min(calc(95dvh - 60px), calc(93vw * 16 / 9));
-  max-width: 100%;
-  aspect-ratio: 9 / 16;
+  height: auto;
+  max-width: min(93vw, 41rem);
+  max-height: calc(95vh - 60px);
+  max-height: calc(95dvh - 60px);
   object-fit: contain;
   background: black;
 }
