@@ -24,6 +24,8 @@ const files = [
   'plan-with-antonio/samples/chat-news-brief-closeup.webp',
   'plan-with-antonio/samples/nola-living-podcast.mp4',
   'plan-with-antonio/samples/nola-living-podcast.jpg',
+  'plan-with-antonio/samples/your-move.mp4',
+  'plan-with-antonio/samples/your-move.jpg',
   'plan-with-antonio/antonio-headshot.webp',
   'plan-with-antonio/thumbnails/product-ads.webp',
   'plan-with-antonio/thumbnails/local-service.webp',
