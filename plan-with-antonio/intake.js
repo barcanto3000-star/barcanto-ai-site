@@ -2,6 +2,9 @@ const idea = document.querySelector('#film-idea');
 const ideaLabel = document.querySelector('label[for="film-idea"]');
 const openEmail = document.querySelector('#open-film-email');
 const address = document.querySelector('.antonio-email a');
+const emailBase = address.href;
+const reference = document.querySelector('#brief-reference');
+const referenceTitle = document.querySelector('#brief-reference-title');
 const briefForm = idea.form;
 const scene = document.querySelector('.antonio-scene');
 const videoTypes = document.querySelector('.antonio-video-types');
@@ -19,6 +22,35 @@ function placeBrief() {
 placeBrief();
 desktop.addEventListener('change', placeBrief);
 
+function focusBrief() {
+  briefForm.scrollIntoView({ block: 'start' });
+  idea.focus({ preventScroll: true });
+}
+
+function draftUrl() {
+  const parts = [];
+  if (videoType) parts.push('Video type: ' + videoType);
+  if (referenceTitle.textContent) parts.push('Example: ' + referenceTitle.textContent);
+  parts.push(idea.value.trim());
+  const body = parts.join('\n\n').trimEnd().replace(/\r?\n/g, '\r\n');
+  return emailBase + '&body=' + encodeURIComponent(body);
+}
+
+function updateDirectEmail() {
+  address.href = reference.hidden ? emailBase : draftUrl();
+}
+
+function setReference(title) {
+  referenceTitle.textContent = title;
+  reference.hidden = !title;
+  updateDirectEmail();
+}
+
+document.querySelector('#remove-reference').addEventListener('click', () => {
+  setReference('');
+  idea.focus({ preventScroll: true });
+});
+
 videoTypes.querySelectorAll('a').forEach((card) => {
   card.addEventListener('click', (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -26,8 +58,8 @@ videoTypes.querySelectorAll('a').forEach((card) => {
 
     videoType = card.querySelector('span').textContent.trim();
     ideaLabel.textContent = card.dataset.briefLabel;
-    briefForm.scrollIntoView({ block: 'start' });
-    idea.focus({ preventScroll: true });
+    updateDirectEmail();
+    focusBrief();
   });
 });
 
@@ -36,12 +68,13 @@ openEmail.addEventListener('click', () => {
   idea.setCustomValidity(brief ? '' : 'Tell me a little about your video.');
   if (!idea.reportValidity()) return;
 
-  const message = videoType ? 'Video type: ' + videoType + '\n\n' + brief : brief;
-  const body = message.replace(/\r?\n/g, '\r\n');
-  window.location.href = address.href + '&body=' + encodeURIComponent(body);
+  window.location.href = draftUrl();
 });
 
-idea.addEventListener('input', () => idea.setCustomValidity(''));
+idea.addEventListener('input', () => {
+  idea.setCustomValidity('');
+  updateDirectEmail();
+});
 openEmail.hidden = false;
 
 const player = document.querySelector('#sample-player');
@@ -56,6 +89,7 @@ if (typeof player.showModal === 'function') {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       activeLink = link;
+      player.returnValue = '';
       playerTitle.textContent = link.querySelector('.sample-name').textContent;
       film.src = link.href;
       player.showModal();
@@ -63,9 +97,15 @@ if (typeof player.showModal === 'function') {
     });
   });
   player.addEventListener('close', () => {
+    if (player.open) return;
     film.pause();
     film.removeAttribute('src');
     film.load();
-    activeLink?.focus({ preventScroll: true });
+    if (player.returnValue === 'use-example') {
+      setReference(playerTitle.textContent);
+      focusBrief();
+    } else {
+      activeLink?.focus({ preventScroll: true });
+    }
   });
 }

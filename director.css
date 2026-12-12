@@ -141,6 +141,8 @@ figcaption p { color: #c4cfc8; }
 }
 .antonio-intake .button { justify-self: start; border: 0; cursor: pointer; }
 .antonio-intake [hidden] { display: none; }
+.brief-reference { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .3rem .7rem; border-left: 2px solid var(--copper); background: #202824; }
+.brief-reference button { min-height: 44px; padding: 0 .25rem; border: 0; background: transparent; color: var(--copper); text-decoration: underline; cursor: pointer; }
 .antonio-email a { color: #a5cbe3; text-decoration: underline; text-underline-offset: .2em; }
 
 .antonio-video-types {
@@ -289,13 +291,16 @@ figcaption p { color: #c4cfc8; }
 .sample-viewer h2 { font-size: 1rem; letter-spacing: -.025em; }
 .sample-close { width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; font-size: 1.7rem; cursor: pointer; }
 .sample-close:hover { background: #26332d; }
+.sample-actions { padding: 8px; text-align: center; }
+.sample-actions .button { border: 0; cursor: pointer; max-width: 100%; white-space: normal; }
 .sample-viewer video {
   display: block;
   width: auto;
   height: auto;
   max-width: min(93vw, 41rem);
-  max-height: calc(95vh - 60px);
-  max-height: calc(95dvh - 60px);
+  max-height: calc(95vh - 120px);
+  max-height: calc(95dvh - 120px);
+  margin-inline: auto;
   object-fit: contain;
   background: black;
 }

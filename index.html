@@ -15,9 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/director.css?v=antonio-mobile-brief-1">
+  <link rel="stylesheet" href="/director.css?v=sample-brief-1">
   <script src="/app.js?v=film-planner-1" defer></script>
-  <script src="/plan-with-antonio/intake.js?v=example-videos-2" defer></script>
+  <script src="/plan-with-antonio/intake.js?v=sample-brief-1" defer></script>
   <script data-goatcounter="https://barcanto.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -54,6 +54,10 @@
               <h2 id="intake-title">Plan with Antonio</h2>
             </div>
             <p>I’ll work with you directly to make your videos. Tell me what you have in mind, and I’ll reply by email.</p>
+            <div id="brief-reference" class="brief-reference" hidden>
+              <span>Your example: <strong id="brief-reference-title"></strong></span>
+              <button type="button" id="remove-reference" aria-label="Remove selected example">Remove</button>
+            </div>
             <label for="film-idea">What would you like to make?</label>
             <textarea id="film-idea" rows="5" required placeholder="Tell me about your idea, who it’s for, and when you need it."></textarea>
             <button class="button" type="button" id="open-film-email" hidden>Open email draft</button>
@@ -179,6 +183,9 @@
       <form method="dialog"><button type="submit" class="sample-close" aria-label="Close player" autofocus>×</button></form>
     </header>
     <video controls playsinline preload="none" aria-labelledby="sample-player-title"></video>
+    <form class="sample-actions" method="dialog">
+      <button class="button" type="submit" value="use-example">I want something like this</button>
+    </form>
   </dialog>
 
   <footer class="site-footer"><div><a class="brand" href="/" aria-label="Barcanto AI home"><span class="brand-mark" aria-hidden="true"><img src="/assets/images/barcanto-b-metal-city-20260929.jpg" alt=""></span><span>barcanto<span class="brand-period">.</span><span class="brand-ai">ai</span></span></a></div><nav aria-label="Footer navigation"><a href="/">Home</a><a href="/plan-with-bob/">Plan with Bob</a><a href="/herms-video.html">Herms Video</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav><small>© 2026 Barcanto AI · New Orleans</small></footer>
