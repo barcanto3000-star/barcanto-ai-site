@@ -25,6 +25,7 @@ const files = [
   'plan-with-antonio/thumbnails/event-promos.webp',
   'plan-with-antonio/thumbnails/social-video-series.webp',
   'plan-with-antonio/thumbnails/cartoon-style-videos.webp',
+  'plan-with-antonio/thumbnails/car-videos.webp',
   'plan-with-bob/index.html',
   'privacy.html',
   'robots.txt',
