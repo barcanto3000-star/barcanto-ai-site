@@ -163,6 +163,8 @@ figcaption p { color: #c4cfc8; }
 .antonio-video-types a:hover { border-color: var(--copper); }
 .antonio-video-types img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .antonio-video-types span { display: block; padding: .7rem .85rem; font-weight: 700; line-height: 1.25; }
+.antonio-video-types li { align-self: start; }
+.antonio-video-types p { padding: 0 .85rem .85rem; color: #d0d9d2; font-size: .94rem; line-height: 1.45; }
 #film-brief { scroll-margin-top: 92px; }
 
 @media (max-width: 760px) {

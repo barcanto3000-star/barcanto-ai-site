@@ -24,7 +24,7 @@ videoTypes.querySelectorAll('a').forEach((card) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
 
-    videoType = card.textContent.trim();
+    videoType = card.querySelector('span').textContent.trim();
     ideaLabel.textContent = card.dataset.briefLabel;
     briefForm.scrollIntoView({ block: 'start' });
     idea.focus({ preventScroll: true });
