@@ -15,9 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/director.css?v=antonio-intake-1">
+  <link rel="stylesheet" href="/director.css?v=antonio-video-types-1">
   <script src="/app.js?v=film-planner-1" defer></script>
-  <script src="/plan-with-antonio/intake.js" defer></script>
+  <script src="/plan-with-antonio/intake.js?v=video-types-1" defer></script>
   <script data-goatcounter="https://barcanto.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -42,7 +42,25 @@
         <div class="hero-intro">
           <h1 id="hero-title">Imagine it.<br><em>Make it yours.</em></h1>
         </div>
-        <form class="antonio-intake" aria-labelledby="intake-title">
+        <ul class="antonio-video-types" aria-label="Video types">
+          <li><a href="#film-brief" data-brief-label="Tell me about your product ad.">
+            <img src="/plan-with-antonio/thumbnails/product-ads.webp" alt="">
+            <span>Product ads</span>
+          </a></li>
+          <li><a href="#film-brief" data-brief-label="Tell me about the property you’re listing.">
+            <img src="/plan-with-antonio/thumbnails/real-estate-listings.webp" alt="">
+            <span>Real estate listing videos</span>
+          </a></li>
+          <li><a href="#film-brief" data-brief-label="Tell me about the short story you want to make.">
+            <img src="/plan-with-antonio/thumbnails/short-stories.webp" alt="">
+            <span>Short stories</span>
+          </a></li>
+          <li><a href="#film-brief" data-brief-label="Tell me what your video should explain.">
+            <img src="/plan-with-antonio/thumbnails/explainer-videos.webp" alt="">
+            <span>Explainer videos</span>
+          </a></li>
+        </ul>
+        <form id="film-brief" class="antonio-intake" aria-labelledby="intake-title">
           <h2 id="intake-title">Plan with Antonio</h2>
           <p>I’ll work with you directly to make your video. Tell me what you have in mind, and I’ll reply by email.</p>
           <label for="film-idea">What would you like to make?</label>
