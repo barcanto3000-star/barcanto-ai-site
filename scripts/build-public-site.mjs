@@ -21,6 +21,7 @@ const files = [
   'plan-with-antonio/samples/corvette-after-dark.jpg',
   'plan-with-antonio/samples/chat-news-brief.mp4',
   'plan-with-antonio/samples/chat-news-brief.jpg',
+  'plan-with-antonio/samples/chat-news-brief-closeup.webp',
   'plan-with-antonio/antonio-headshot.webp',
   'plan-with-antonio/thumbnails/product-ads.webp',
   'plan-with-antonio/thumbnails/local-service.webp',
