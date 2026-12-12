@@ -30,6 +30,7 @@ const files = [
   'plan-with-antonio/avatars/chat.webp',
   'plan-with-antonio/avatars/luna.webp',
   'plan-with-antonio/avatars/nova.webp',
+  'plan-with-antonio/avatars/nova-studio.webp',
   'plan-with-antonio/avatars/barcanto.webp',
   'plan-with-antonio/avatars/herms.webp',
   'plan-with-antonio/avatars/sammy.webp',
