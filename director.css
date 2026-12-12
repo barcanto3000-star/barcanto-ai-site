@@ -170,3 +170,21 @@ figcaption p { color: #c4cfc8; }
   .antonio-video-types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .antonio-video-types span { font-size: .92rem; }
 }
+
+.antonio-scene { display: contents; }
+
+@media (max-width: 640px) {
+  .antonio-hero { background: var(--ink); }
+  .antonio-hero .hero-content { padding-top: 0; }
+  .antonio-scene {
+    display: flow-root;
+    position: relative;
+    isolation: isolate;
+    min-height: 340px;
+    margin: 0 calc(-1 * var(--gutter)) 22px;
+    padding: 22px var(--gutter) 42px;
+    border-bottom: 1px solid var(--line);
+  }
+  .antonio-scene .hero-image { object-position: 76% center; }
+  .antonio-scene .hero-veil { background: linear-gradient(180deg, #071014e6, #07101466 52%, #10161422); }
+}
