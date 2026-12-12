@@ -1,6 +1,6 @@
 const idea = document.querySelector('#film-idea');
 const openEmail = document.querySelector('#open-film-email');
-const address = document.querySelector('.antonia-email a');
+const address = document.querySelector('.antonio-email a');
 
 openEmail.addEventListener('click', () => {
   const brief = idea.value.trim();

@@ -117,7 +117,7 @@ figcaption p { color: #c4cfc8; }
   html { scroll-behavior: auto; }
 }
 
-.antonia-intake {
+.antonio-intake {
   display: grid;
   gap: 1rem;
   width: min(100%, 570px);
@@ -127,9 +127,9 @@ figcaption p { color: #c4cfc8; }
   background: #12191c;
   box-shadow: 0 20px 55px #0004;
 }
-.antonia-intake p { line-height: 1.5; }
-.antonia-intake label { font-weight: 700; }
-.antonia-intake textarea {
+.antonio-intake p { line-height: 1.5; }
+.antonio-intake label { font-weight: 700; }
+.antonio-intake textarea {
   width: 100%;
   resize: vertical;
   border-radius: 8px;
@@ -137,6 +137,6 @@ figcaption p { color: #c4cfc8; }
   background: #0d1213;
   padding: .8rem;
 }
-.antonia-intake .button { justify-self: start; border: 0; cursor: pointer; }
-.antonia-intake [hidden] { display: none; }
-.antonia-email a { color: #a5cbe3; text-decoration: underline; text-underline-offset: .2em; }
+.antonio-intake .button { justify-self: start; border: 0; cursor: pointer; }
+.antonio-intake [hidden] { display: none; }
+.antonio-email a { color: #a5cbe3; text-decoration: underline; text-underline-offset: .2em; }
