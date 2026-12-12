@@ -1,4 +1,5 @@
 const idea = document.querySelector('#film-idea');
+const presenter = document.querySelector('#film-presenter');
 const ideaLabel = document.querySelector('label[for="film-idea"]');
 const openEmail = document.querySelector('#open-film-email');
 const address = document.querySelector('.antonio-email a');
@@ -21,7 +22,11 @@ openEmail.addEventListener('click', () => {
   idea.setCustomValidity(brief ? '' : 'Tell me a little about your video.');
   if (!idea.reportValidity()) return;
 
-  const message = videoType ? 'Video type: ' + videoType + '\n\n' + brief : brief;
+  const details = [];
+  if (videoType) details.push('Video type: ' + videoType);
+  if (presenter.value) details.push('Presenter: ' + presenter.value);
+
+  const message = [details.join('\n'), brief].filter(Boolean).join('\n\n');
   const body = message.replace(/\r?\n/g, '\r\n');
   window.location.href = address.href + '&body=' + encodeURIComponent(body);
 });

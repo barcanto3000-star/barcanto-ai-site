@@ -15,9 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/director.css?v=antonio-video-types-1">
+  <link rel="stylesheet" href="/director.css?v=antonio-video-types-2">
   <script src="/app.js?v=film-planner-1" defer></script>
-  <script src="/plan-with-antonio/intake.js?v=video-types-1" defer></script>
+  <script src="/plan-with-antonio/intake.js?v=video-types-2" defer></script>
   <script data-goatcounter="https://barcanto.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -59,12 +59,33 @@
             <img src="/plan-with-antonio/thumbnails/explainer-videos.webp" alt="">
             <span>Explainer videos</span>
           </a></li>
+          <li><a href="#film-brief" data-brief-label="Tell me about the event you want to promote.">
+            <img src="/plan-with-antonio/thumbnails/event-promos.webp" alt="">
+            <span>Event promos</span>
+          </a></li>
+          <li><a href="#film-brief" data-brief-label="Tell me about the series you want to make.">
+            <img src="/plan-with-antonio/thumbnails/social-video-series.webp" alt="">
+            <span>Social video series</span>
+          </a></li>
         </ul>
         <form id="film-brief" class="antonio-intake" aria-labelledby="intake-title">
           <h2 id="intake-title">Plan with Antonio</h2>
           <p>I’ll work with you directly to make your video. Tell me what you have in mind, and I’ll reply by email.</p>
           <label for="film-idea">What would you like to make?</label>
           <textarea id="film-idea" rows="5" required placeholder="Tell me about your idea, who it’s for, and when you need it."></textarea>
+          <div class="antonio-presenter">
+            <label for="film-presenter">Presenter (optional)</label>
+            <select id="film-presenter">
+              <option value="">No preference</option>
+              <option>Nova</option>
+              <option>Luna</option>
+              <option>Barcanto</option>
+              <option>Herman</option>
+              <option>Sammy</option>
+              <option>I’ll appear in the video</option>
+              <option>Ask Antonio for a recommendation</option>
+            </select>
+          </div>
           <button class="button" type="button" id="open-film-email" hidden>Open email draft</button>
           <p class="antonio-email">You can also email me directly at <a href="mailto:hello@barcanto.ai?subject=Video%20project%20with%20Antonio">hello@barcanto.ai</a>.</p>
         </form>

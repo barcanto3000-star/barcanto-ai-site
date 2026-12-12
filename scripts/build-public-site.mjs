@@ -17,6 +17,8 @@ const files = [
   'plan-with-antonio/thumbnails/real-estate-listings.webp',
   'plan-with-antonio/thumbnails/short-stories.webp',
   'plan-with-antonio/thumbnails/explainer-videos.webp',
+  'plan-with-antonio/thumbnails/event-promos.webp',
+  'plan-with-antonio/thumbnails/social-video-series.webp',
   'plan-with-bob/index.html',
   'privacy.html',
   'robots.txt',

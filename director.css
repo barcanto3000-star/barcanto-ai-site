@@ -129,21 +129,23 @@ figcaption p { color: #c4cfc8; }
 }
 .antonio-intake p { line-height: 1.5; }
 .antonio-intake label { font-weight: 700; }
-.antonio-intake textarea {
+.antonio-intake textarea, .antonio-intake select {
   width: 100%;
-  resize: vertical;
   border-radius: 8px;
   border: 1px solid #819086;
   background: #0d1213;
   padding: .8rem;
 }
+.antonio-intake textarea { resize: vertical; }
+.antonio-intake select { color: inherit; font: inherit; }
+.antonio-presenter { display: grid; gap: .5rem; }
 .antonio-intake .button { justify-self: start; border: 0; cursor: pointer; }
 .antonio-intake [hidden] { display: none; }
 .antonio-email a { color: #a5cbe3; text-decoration: underline; text-underline-offset: .2em; }
 
 .antonio-video-types {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(12px, 2vw, 22px);
   max-width: 1140px;
   margin: 0 0 clamp(28px, 4vw, 56px);
