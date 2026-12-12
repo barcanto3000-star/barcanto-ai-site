@@ -12,7 +12,7 @@ function placeBrief() {
   if (desktop.matches) {
     scene.append(briefForm);
   } else {
-    videoTypes.after(briefForm);
+    document.querySelector('#example-videos').after(briefForm);
   }
 }
 
@@ -43,3 +43,22 @@ openEmail.addEventListener('click', () => {
 
 idea.addEventListener('input', () => idea.setCustomValidity(''));
 openEmail.hidden = false;
+
+const player = document.querySelector('#first-cast-player');
+const playLink = document.querySelector('#first-cast-play');
+const film = player.querySelector('video');
+
+if (typeof player.showModal === 'function') {
+  playLink.setAttribute('aria-haspopup', 'dialog');
+  playLink.addEventListener('click', (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    player.showModal();
+    film.play().catch(() => { /* Native controls remain available. */ });
+  });
+  player.addEventListener('close', () => {
+    film.pause();
+    film.currentTime = 0;
+    playLink.focus({ preventScroll: true });
+  });
+}
