@@ -147,7 +147,6 @@ figcaption p { color: #c4cfc8; }
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(12px, 2vw, 22px);
-  max-width: min(66%, 760px);
   margin: 0 0 clamp(28px, 4vw, 56px);
   padding: 0;
   list-style: none;
@@ -167,7 +166,6 @@ figcaption p { color: #c4cfc8; }
 #film-brief { scroll-margin-top: 92px; }
 
 @media (max-width: 760px) {
-  .antonio-video-types { max-width: none; }
   .antonio-video-types span { font-size: .92rem; }
 }
 
@@ -190,9 +188,23 @@ figcaption p { color: #c4cfc8; }
 }
 
 @media (min-width: 761px) {
-  .antonio-hero { background: var(--ink); }
+  .antonio-hero {
+    --landscape-height: clamp(620px, 58vw, 920px);
+    background: var(--ink);
+  }
+  .antonio-hero .hero-content { padding-top: 0; }
+  .antonio-scene {
+    display: flow-root;
+    /* The figure's feet are about 84% down the framed image. */
+    min-height: calc(var(--landscape-height) * .92);
+    padding-top: clamp(24px, 3.5vw, 58px);
+  }
+  .antonio-video-types {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 1140px;
+  }
   .antonio-hero .hero-image, .antonio-hero .hero-veil {
-    height: clamp(620px, 58vw, 920px);
+    height: var(--landscape-height);
   }
   .antonio-hero .hero-image {
     object-position: 80% center;
