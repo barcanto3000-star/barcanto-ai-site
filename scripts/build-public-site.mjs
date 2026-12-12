@@ -16,6 +16,7 @@ const files = [
   'plan-with-antonio/antonio-headshot.webp',
   'plan-with-antonio/thumbnails/product-ads.webp',
   'plan-with-antonio/thumbnails/local-service.webp',
+  'plan-with-antonio/thumbnails/restaurant-promos.webp',
   'plan-with-antonio/thumbnails/real-estate-listings.webp',
   'plan-with-antonio/thumbnails/short-stories.webp',
   'plan-with-antonio/thumbnails/explainer-videos.webp',
