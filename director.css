@@ -116,3 +116,27 @@ figcaption p { color: #c4cfc8; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+.antonia-intake {
+  display: grid;
+  gap: 1rem;
+  width: min(100%, 570px);
+  padding: clamp(18px, 3vw, 26px);
+  border: 1px solid #64716c;
+  border-radius: 18px;
+  background: #12191c;
+  box-shadow: 0 20px 55px #0004;
+}
+.antonia-intake p { line-height: 1.5; }
+.antonia-intake label { font-weight: 700; }
+.antonia-intake textarea {
+  width: 100%;
+  resize: vertical;
+  border-radius: 8px;
+  border: 1px solid #819086;
+  background: #0d1213;
+  padding: .8rem;
+}
+.antonia-intake .button { justify-self: start; border: 0; cursor: pointer; }
+.antonia-intake [hidden] { display: none; }
+.antonia-email a { color: #a5cbe3; text-decoration: underline; text-underline-offset: .2em; }

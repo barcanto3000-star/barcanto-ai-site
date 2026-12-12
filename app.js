@@ -53,10 +53,10 @@ if (bobFrame) {
   function connectStudio() {
     connection.hidden = false;
     retry.hidden = true;
-    status.textContent = 'Connecting to Bob’s studio…';
+    status.textContent = 'Connecting to the studio…';
     bobFrame.src = studioUrl.href;
     waitForStudio = window.setTimeout(() => {
-      status.textContent = 'Bob’s studio hasn’t connected. You can draft a brief below or try again.';
+      status.textContent = 'The studio hasn’t connected. You can draft a brief below or try again.';
       retry.hidden = false;
       scratchpad.hidden = false;
       scratchpad.open = true;
