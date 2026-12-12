@@ -15,6 +15,8 @@ const files = [
   'plan-with-antonio/intake.js',
   'plan-with-antonio/samples/make-the-first-cast.mp4',
   'plan-with-antonio/samples/make-the-first-cast.jpg',
+  'plan-with-antonio/samples/breaking-the-scroll.mp4',
+  'plan-with-antonio/samples/breaking-the-scroll.jpg',
   'plan-with-antonio/antonio-headshot.webp',
   'plan-with-antonio/thumbnails/product-ads.webp',
   'plan-with-antonio/thumbnails/local-service.webp',
