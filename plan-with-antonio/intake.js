@@ -1,18 +1,32 @@
 const idea = document.querySelector('#film-idea');
-const presenter = document.querySelector('#film-presenter');
 const ideaLabel = document.querySelector('label[for="film-idea"]');
 const openEmail = document.querySelector('#open-film-email');
 const address = document.querySelector('.antonio-email a');
+const briefForm = idea.form;
+const scene = document.querySelector('.antonio-scene');
+const videoTypes = document.querySelector('.antonio-video-types');
+const desktop = window.matchMedia('(min-width: 761px)');
 let videoType = '';
 
-document.querySelectorAll('.antonio-video-types a').forEach((card) => {
+function placeBrief() {
+  if (desktop.matches) {
+    scene.append(briefForm);
+  } else {
+    videoTypes.after(briefForm);
+  }
+}
+
+placeBrief();
+desktop.addEventListener('change', placeBrief);
+
+videoTypes.querySelectorAll('a').forEach((card) => {
   card.addEventListener('click', (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
 
     videoType = card.textContent.trim();
     ideaLabel.textContent = card.dataset.briefLabel;
-    idea.form.scrollIntoView({ block: 'start' });
+    briefForm.scrollIntoView({ block: 'start' });
     idea.focus({ preventScroll: true });
   });
 });
@@ -22,11 +36,7 @@ openEmail.addEventListener('click', () => {
   idea.setCustomValidity(brief ? '' : 'Tell me a little about your video.');
   if (!idea.reportValidity()) return;
 
-  const details = [];
-  if (videoType) details.push('Video type: ' + videoType);
-  if (presenter.value) details.push('Presenter: ' + presenter.value);
-
-  const message = [details.join('\n'), brief].filter(Boolean).join('\n\n');
+  const message = videoType ? 'Video type: ' + videoType + '\n\n' + brief : brief;
   const body = message.replace(/\r?\n/g, '\r\n');
   window.location.href = address.href + '&body=' + encodeURIComponent(body);
 });

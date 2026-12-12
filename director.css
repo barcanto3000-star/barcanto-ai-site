@@ -129,16 +129,14 @@ figcaption p { color: #c4cfc8; }
 }
 .antonio-intake p { line-height: 1.5; }
 .antonio-intake label { font-weight: 700; }
-.antonio-intake textarea, .antonio-intake select {
+.antonio-intake textarea {
+  resize: vertical;
   width: 100%;
   border-radius: 8px;
   border: 1px solid #819086;
   background: #0d1213;
   padding: .8rem;
 }
-.antonio-intake textarea { resize: vertical; }
-.antonio-intake select { color: inherit; font: inherit; }
-.antonio-presenter { display: grid; gap: .5rem; }
 .antonio-intake .button { justify-self: start; border: 0; cursor: pointer; }
 .antonio-intake [hidden] { display: none; }
 .antonio-email a { color: #a5cbe3; text-decoration: underline; text-underline-offset: .2em; }
@@ -199,6 +197,13 @@ figcaption p { color: #c4cfc8; }
     min-height: calc(var(--landscape-height) * .92);
     padding-top: clamp(24px, 3.5vw, 58px);
   }
+  .antonio-intake {
+    width: min(56%, 520px);
+    gap: .65rem;
+    margin-bottom: 24px;
+    padding: clamp(16px, 1.6vw, 23px);
+  }
+  .antonio-intake textarea { height: 4.5rem; }
   .antonio-video-types {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     max-width: 1140px;
