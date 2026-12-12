@@ -31,6 +31,7 @@ const files = [
   'plan-with-antonio/thumbnails/cartoon-style-videos.webp',
   'plan-with-antonio/thumbnails/car-videos.webp',
   'plan-with-antonio/thumbnails/brand-videos.webp',
+  'plan-with-antonio/thumbnails/brand-videos-chat-roastery.webp',
   'plan-with-bob/index.html',
   'privacy.html',
   'robots.txt',
