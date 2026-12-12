@@ -5,17 +5,21 @@ const address = document.querySelector('.antonio-email a');
 const emailBase = address.href;
 const reference = document.querySelector('#brief-reference');
 const referenceTitle = document.querySelector('#brief-reference-title');
+const avatar = document.querySelector('#brief-avatar');
+const avatarName = document.querySelector('#brief-avatar-name');
+const avatarChoices = document.querySelector('#avatars');
 const briefForm = idea.form;
 const scene = document.querySelector('.antonio-scene');
 const videoTypes = document.querySelector('.antonio-video-types');
 const desktop = window.matchMedia('(min-width: 761px)');
 let videoType = '';
+let videoPrompt = ideaLabel.textContent;
 
 function placeBrief() {
   if (desktop.matches) {
     scene.append(briefForm);
   } else {
-    document.querySelector('#example-videos').after(briefForm);
+    avatarChoices.after(briefForm);
   }
 }
 
@@ -31,13 +35,14 @@ function draftUrl() {
   const parts = [];
   if (videoType) parts.push('Video type: ' + videoType);
   if (referenceTitle.textContent) parts.push('Example: ' + referenceTitle.textContent);
+  if (avatarName.textContent) parts.push('Avatar: ' + avatarName.textContent);
   parts.push(idea.value.trim());
   const body = parts.join('\n\n').trimEnd().replace(/\r?\n/g, '\r\n');
   return emailBase + '&body=' + encodeURIComponent(body);
 }
 
 function updateDirectEmail() {
-  address.href = reference.hidden ? emailBase : draftUrl();
+  address.href = reference.hidden && avatar.hidden ? emailBase : draftUrl();
 }
 
 function setReference(title) {
@@ -51,13 +56,35 @@ document.querySelector('#remove-reference').addEventListener('click', () => {
   idea.focus({ preventScroll: true });
 });
 
+function setAvatar(name) {
+  avatarName.textContent = name;
+  avatar.hidden = !name;
+  ideaLabel.textContent = name === 'Custom avatar' ? 'What would you like your avatar to look like?' : videoPrompt;
+  updateDirectEmail();
+}
+
+avatarChoices.querySelectorAll('a[data-avatar-name]').forEach((choice) => {
+  choice.addEventListener('click', (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    setAvatar(choice.dataset.avatarName);
+    focusBrief();
+  });
+});
+
+document.querySelector('#remove-avatar').addEventListener('click', () => {
+  setAvatar('');
+  idea.focus({ preventScroll: true });
+});
+
 videoTypes.querySelectorAll('a').forEach((card) => {
   card.addEventListener('click', (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
 
     videoType = card.querySelector('span').textContent.trim();
-    ideaLabel.textContent = card.dataset.briefLabel;
+    videoPrompt = card.dataset.briefLabel;
+    ideaLabel.textContent = videoPrompt;
     updateDirectEmail();
     focusBrief();
   });

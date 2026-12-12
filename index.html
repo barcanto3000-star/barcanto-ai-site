@@ -15,9 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/director.css?v=sample-brief-1">
+  <link rel="stylesheet" href="/director.css?v=avatar-cast-1">
   <script src="/app.js?v=film-planner-1" defer></script>
-  <script src="/plan-with-antonio/intake.js?v=sample-brief-1" defer></script>
+  <script src="/plan-with-antonio/intake.js?v=avatar-cast-1" defer></script>
   <script data-goatcounter="https://barcanto.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -57,6 +57,10 @@
             <div id="brief-reference" class="brief-reference" hidden>
               <span>Your example: <strong id="brief-reference-title"></strong></span>
               <button type="button" id="remove-reference" aria-label="Remove selected example">Remove</button>
+            </div>
+            <div id="brief-avatar" class="brief-reference" hidden>
+              <span>Your avatar: <strong id="brief-avatar-name"></strong></span>
+              <button type="button" id="remove-avatar" aria-label="Remove selected avatar">Remove</button>
             </div>
             <label for="film-idea">What would you like to make?</label>
             <textarea id="film-idea" rows="5" required placeholder="Tell me about your idea, who it’s for, and when you need it."></textarea>
@@ -167,6 +171,37 @@
               <span class="sample-kind">Brand video · 34 sec</span>
             </a>
           </div>
+        </section>
+        <section class="samples avatar-section" id="avatars" aria-labelledby="avatars-heading">
+          <h2 id="avatars-heading">Avatars for Your <em>Videos</em></h2>
+          <p>Pick one of our avatars, or ask Antonio to create one for you.</p>
+          <ul class="avatar-grid">
+            <li><a class="avatar-card" href="#film-brief" data-avatar-name="Chatella" aria-label="Plan a video with Chatella">
+              <img src="/plan-with-antonio/avatars/chat.webp" width="640" height="480" loading="lazy" alt="">
+              <span>Chatella<span aria-hidden="true">↗</span></span>
+            </a></li>
+            <li><a class="avatar-card" href="#film-brief" data-avatar-name="Luna" aria-label="Plan a video with Luna">
+              <img src="/plan-with-antonio/avatars/luna.webp" width="640" height="480" loading="lazy" alt="">
+              <span>Luna<span aria-hidden="true">↗</span></span>
+            </a></li>
+            <li><a class="avatar-card" href="#film-brief" data-avatar-name="Nova" aria-label="Plan a video with Nova">
+              <img src="/plan-with-antonio/avatars/nova.webp" width="640" height="480" loading="lazy" alt="">
+              <span>Nova<span aria-hidden="true">↗</span></span>
+            </a></li>
+            <li><a class="avatar-card" href="#film-brief" data-avatar-name="Barcanto" aria-label="Plan a video with Barcanto">
+              <img src="/plan-with-antonio/avatars/barcanto.webp" width="640" height="480" loading="lazy" alt="">
+              <span>Barcanto<span aria-hidden="true">↗</span></span>
+            </a></li>
+            <li><a class="avatar-card" href="#film-brief" data-avatar-name="Herms" aria-label="Plan a video with Herms">
+              <img src="/plan-with-antonio/avatars/herms.webp" width="640" height="480" loading="lazy" alt="">
+              <span>Herms<span aria-hidden="true">↗</span></span>
+            </a></li>
+            <li><a class="avatar-card" href="#film-brief" data-avatar-name="Sammy" aria-label="Plan a video with Sammy">
+              <img src="/plan-with-antonio/avatars/sammy.webp" width="640" height="480" loading="lazy" alt="">
+              <span>Sammy<span aria-hidden="true">↗</span></span>
+            </a></li>
+          </ul>
+          <a class="avatar-custom" href="#film-brief" data-avatar-name="Custom avatar"><span aria-hidden="true">+</span> Create your own avatar</a>
         </section>
       </div>
     </section>
