@@ -1,4 +1,4 @@
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const root = new URL('../', import.meta.url).pathname;
@@ -53,7 +53,7 @@ mkdirSync(output, { recursive: true });
 for (const file of files) {
   const destination = join(output, file);
   mkdirSync(join(destination, '..'), { recursive: true });
-  cpSync(join(root, file), destination);
+  copyFileSync(join(root, file), destination);
 }
 for (const dir of ['playground', 'playground-assets', 'playground-media', 'brand', 'jelly-lab']) {
   cpSync(join(root, dir), join(output, dir), { recursive: true });
