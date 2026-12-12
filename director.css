@@ -127,6 +127,8 @@ figcaption p { color: #c4cfc8; }
   background: #12191c;
   box-shadow: 0 20px 55px #0004;
 }
+.antonio-intake-heading { display: flex; align-items: center; gap: 12px; }
+.antonio-intake-heading img { flex: none; border-radius: 50%; }
 .antonio-intake p { line-height: 1.5; }
 .antonio-intake label { font-weight: 700; }
 .antonio-intake textarea {

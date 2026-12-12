@@ -13,6 +13,7 @@ const files = [
   'plan-with-antonia/index.html',
   'plan-with-antonio/index.html',
   'plan-with-antonio/intake.js',
+  'plan-with-antonio/antonio-headshot.webp',
   'plan-with-antonio/thumbnails/product-ads.webp',
   'plan-with-antonio/thumbnails/real-estate-listings.webp',
   'plan-with-antonio/thumbnails/short-stories.webp',
