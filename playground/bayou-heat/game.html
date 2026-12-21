@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0917">
+  <title>Bayou Heat · After Dark | Barcanto Playground</title>
+  <link rel="stylesheet" href="./style.css?v=f0f37b85a">
+  <script defer src="./player.js?v=f0f37b85a"></script>
+</head>
+<body data-state="intro">
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M21 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><g transform="rotate(-47 12 12)"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M11 17.5h2"/></g><path d="M2 10q0-7 7-8M7 1l2 1-1 2m14 10q0 7-7 8m2 1-2-1 1-2"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M5 3l15 9-15 9z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 8h4l6-5v18l-6-5H3z" fill="currentColor" stroke="none"/><path d="M16 8q4 4 0 8m3-11q6 7 0 14"/></symbol>
+  </svg>
+  <main id="stage">
+    <canvas id="screen" hidden width="1280" height="720" tabindex="0" aria-label="Bayou Heat game. Use the on-screen controls, or press Enter to start the mission."></canvas>
+    <div id="splash">
+      <header>
+        <button class="back" id="back" aria-label="Back to Playground"><svg><use href="#arrow"/></svg> Playground</button>
+        <span class="station"><i></i> New Orleans <b>✦</b> LA</span>
+      </header>
+      <section id="bill">
+        <h1><img id="title" src="./title.png" alt="Bayou Heat After Dark"><span hidden>Bayou Heat <em>After Dark</em></span></h1>
+        <div id="intro">
+          <p>A streetcar getaway. A jazz club on the line.<br>Make your way through the Quarter.</p>
+          <div class="actions">
+            <button class="cta" id="start"><svg><use href="#play"/></svg>Start game</button>
+            <button class="guide">How to play</button>
+          </div>
+          <div class="facts">Free <b>·</b> One player at a time <b>·</b> Up to 20 min</div>
+          <p class="advisory">Fresh start each visit. Contains gun violence and blood.</p>
+        </div>
+        <div id="notice" role="status" aria-live="polite" hidden>
+          <h2 id="headline"></h2>
+          <p id="message"></p>
+          <div class="actions">
+            <button id="retry" class="cta">Try again</button>
+            <button id="return">Back to Playground</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <section id="session" aria-label="Stream controls" hidden>
+      <button id="tools" aria-label="Game options" aria-expanded="false" aria-controls="tray"><span>•••</span></button>
+      <div id="tray" hidden>
+        <span id="clock"></span>
+        <button id="audio"><svg><use href="#speaker"/></svg><span>Mute</span></button>
+        <button id="full" hidden><svg><use href="#expand"/></svg><span>Full screen</span></button>
+        <button class="guide">Controls</button>
+        <button id="leave" aria-label="Back to Playground">Exit game</button>
+      </div>
+      <button id="unblock" hidden>Tap for sound</button>
+    </section>
+    <p class="rotate"><svg><use href="#phone"/></svg> Turn sideways for a bigger view</p>
+    <dialog id="guide" aria-labelledby="helpTitle">
+      <h2 id="helpTitle">How to play</h2>
+      <p>Tap <strong>Play Mission</strong> in the game. Survive the ambush and reach the streetcar to open the city.</p>
+      <dl>
+        <dt>Move</dt><dd>Left stick or <strong>W A S D</strong></dd>
+        <dt>Look</dt><dd>Drag on the right or use <strong>arrow keys</strong></dd>
+        <dt>Fire</dt><dd>Fire button or <strong>Space</strong></dd>
+        <dt>Swap</dt><dd>Swap button or <strong>Q</strong></dd>
+        <dt>Pause</dt><dd>Pause button or <strong>Esc</strong></dd>
+      </dl>
+      <p>Tap the three dots for sound or to leave. This game streams live and needs a steady connection. Progress ends when you leave or time runs out.</p>
+      <button class="cta" id="closeGuide">Got it</button>
+    </dialog>
+  </main>
+</body>
+</html>
