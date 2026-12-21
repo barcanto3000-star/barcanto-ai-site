@@ -3,8 +3,8 @@
   --mint:#6bffeb;
   --sun:#ffcb77;
   --ink:#0d0917;
-  --x:max(4vw, env(safe-area-inset-left,0px));
-  --right:max(4vw, env(safe-area-inset-right,0px));
+  --x:max(4vw,var(--site-safe-x,0px), env(safe-area-inset-left,0px));
+  --right:max(4vw,var(--site-safe-x,0px), env(safe-area-inset-right,0px));
   font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
   color:#fff6e7;
   background:#080610;
@@ -64,11 +64,15 @@ h2 {font-size:clamp(26px,2.7vw,42px);letter-spacing:-.04em;line-height:1.1;margi
 #clock {font-variant-numeric:tabular-nums;color:var(--mint);font-weight:700}
 #leave {color:#ffb288}
 #unblock {position:absolute;top:calc(38px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);border-radius:30px;background:var(--mint);padding:0 17px;color:var(--ink)}
-/* Keep the options tab entirely outside the picture on wide phones. */
+@media(orientation:landscape) and (min-aspect-ratio:16/9){body:not(.desktop) #screen{width:100%;height:100%;aspect-ratio:auto}}
+@media(orientation:portrait){body:not(.desktop) #screen{aspect-ratio:auto}}
+#deskHint{color:var(--mint);font-size:14px;margin-bottom:10px}
+/* The game menu stays away from the upper corners of the HUD. */
 @media(min-aspect-ratio:11/5) and (min-height:260px) {
-  #tools {left:calc(25vw - 44.44444dvh);margin-left:-24px;top:8px;width:48px;min-height:44px;align-items:center}
-  #tools span {line-height:32px;border-radius:20px;border:1px solid #fff3}
+  body.desktop #tools {left:calc(25vw - 44.44444dvh);margin-left:-24px;top:8px;width:48px;min-height:44px;align-items:center}
+  body.desktop #tools span {line-height:32px;border-radius:20px;border:1px solid #fff3}
 }
+.desktop .rotate{display:none!important}
 .rotate {display:none;position:absolute;pointer-events:none;left:0;right:0;color:var(--mint);justify-content:center;align-items:center;gap:.6em;margin:0;text-shadow:0 1px 8px #080611;font-size:14px}
 @media (orientation:portrait) {
   #splash {background:linear-gradient(0deg,#0b0817 2%,#160c27eb 28%,#17091955 71%,#08061080),url("./cover.jpg") 65% top/auto 134dvh no-repeat,#2b152c}

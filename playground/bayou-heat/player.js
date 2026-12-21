@@ -7,6 +7,37 @@
   const endpoint = local
     ? (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/heat/play'
     : 'wss://town.barcanto.ai/heat/play';
+  const touchMode=matchMedia('(pointer:coarse)').matches ||
+    (!matchMedia('(pointer:fine)').matches && navigator.maxTouchPoints>0);
+  document.body.classList.toggle('desktop',!touchMode);
+  // Ask the game for a wider camera view, without enlarging or cropping its HUD.
+  function dimensions(){
+    const wide=innerWidth>innerHeight;
+    const w=wide?innerWidth:Math.max(screen.width,screen.height);
+    const h=wide?innerHeight:Math.min(screen.width,screen.height);
+    const css=getComputedStyle(document.documentElement);
+    const inset=name=>parseFloat(css.getPropertyValue(name))||0;
+    const notch=!wide&&/iPhone/.test(navigator.userAgent)&&w/h>2;
+    return {height:Math.max(448,Math.min(720,Math.round(160*h/w)*8)),
+      side:Math.min(110,Math.round((notch?55:inset('--site-safe-x'))*1280/w)),
+      bottom:Math.min(42,Math.round((notch?20:inset('--site-safe-b'))*1280/w))};
+  }
+  let resizeTimer;
+  function refit(){
+    clearTimeout(resizeTimer);
+    if(!touchMode||innerWidth<=innerHeight||!current||!playing())return;
+    resizeTimer=setTimeout(()=>{
+      const s=current;
+      if(!s||!playing()||innerWidth<=innerHeight)return;
+      const d=dimensions(),prev=s.dims;
+      if(d.height===prev.height&&d.side===prev.side&&d.bottom===prev.bottom)return;
+      clearInputs();
+      raw(8,0,d.height,d.side+256*d.bottom);
+      s.dims=d;
+    },740);
+  }
+  window.addEventListener('resize',refit);
+  window.addEventListener('arcadeinsets',refit);
   const videoConfig = {codec:'avc1.42C01F', optimizeForLatency:true};
   const messages = {
     loading:['Starting your game','The Quarter is loading. Stay on this page while the live game connects.'],
@@ -46,7 +77,8 @@
   function tray(open) {
     $('tray').hidden=!open;
     $('tools').setAttribute('aria-expanded',String(open));
-    if (playing()) updateSound();
+    if(open&&playing()&&!touchMode)clearInputs();
+    if (playing()) {updateSound();if(!open)canvas.focus({preventScroll:true});}
   }
   function tick() {
     const seconds=Math.max(0,Math.ceil((current.deadline-performance.now())/1000));
@@ -55,6 +87,8 @@
   function finish(mode) {
     const s=current;
     current=null;
+    clearTimeout(resizeTimer);
+    if(document.pointerLockElement===canvas)document.exitPointerLock();
     clearInputs();
     if (s) {
       clearTimeout(s.timeout);
@@ -156,12 +190,15 @@
   function frameReady(s,frame) {
     try {
       if (s!==current) return;
-      ctx.drawImage(frame,0,0,1280,720);
+      if(canvas.width!==frame.displayWidth||canvas.height!==frame.displayHeight){
+        canvas.width=frame.displayWidth;canvas.height=frame.displayHeight;
+      }
+      ctx.drawImage(frame,0,0,canvas.width,canvas.height);
       s.lastFrame=performance.now();
       if (!playing()) {
         clearTimeout(s.timeout);
         if (!s.deadline) s.deadline=performance.now()+1200000;
-        report('playing');
+        report('playing');refit();
         tick();
         s.tick=setInterval(()=>{
           if (s!==current) return;
@@ -195,7 +232,8 @@
   function connect(s,attempt){
     if(current!==s)return;
     try {
-      const ws=s.socket=new WebSocket(endpoint);
+      const d=s.dims=dimensions();
+      const ws=s.socket=new WebSocket(endpoint+(touchMode?'?h='+d.height+'&x='+d.side+'&b='+d.bottom:'?desktop=1'));
       ws.binaryType='arraybuffer';
       let opened=false;
       const initial=setTimeout(()=>{
@@ -233,18 +271,18 @@
   }
   $('start').onclick=$('retry').onclick=start;
 
-  // A single, fixed input format for both touch and keyboard. Coordinates are
-  // relative to the rendered 16:9 canvas, never the surrounding letterbox.
+  // Only game-local coordinates or a bounded list of desktop actions cross the wire.
   const contacts=new Map(), keys=new Set();
   const unit=n=>Math.round(65535*Math.min(1,Math.max(0,n)));
-  function send(kind,id,x=0,y=0) {
+  function raw(kind,id,x=0,y=0) {
     const ws=current?.socket;
     if(!playing() || ws?.readyState!==WebSocket.OPEN) return;
     const packet=new DataView(new ArrayBuffer(6));
     packet.setUint8(0,kind);packet.setUint8(1,id);
-    packet.setUint16(2,unit(x/1920),true);
-    packet.setUint16(4,unit(y/1080),true);
-    ws.send(packet.buffer);
+    packet.setUint16(2,x,true);packet.setUint16(4,y,true);ws.send(packet.buffer);
+  }
+  function send(kind,id,x=0,y=0){
+    raw(kind,id,unit(x/1920),unit(y/1080));
   }
   function press(name,x,y) {
     if(contacts.has(name)) return;
@@ -252,8 +290,22 @@
     let id=0;
     while(used.has(id)) id++;
     if(id>9) return;
-    contacts.set(name,{id,x,y});
-    send(0,id,x,y);
+    const c={id,x,y,name};
+    contacts.set(name,c);
+    contactPacket(0,c,x,y);
+  }
+  function contactPacket(kind,c,x,y){
+    // Physical touches are already normalized to the canvas. Only keyboard
+    // emulation on a paired touch device needs to follow the inset HUD.
+    if(typeof c.name==='string'&&c.name!=='look'&&current?.dims){
+      const {side,bottom}=current.dims, w=canvas.width,h=canvas.height;
+      const scale=Math.min((w-2*side)/1920,(h-bottom)/1080);
+      const Y=c.name==='Enter'?(h-bottom)/2+75*scale:
+        ['Escape','KeyH'].includes(c.name)?y*scale:h-bottom-(1080-y)*scale;
+      const X=x>1200?w-side-(1920-x)*scale:side+x*scale;
+      return raw(kind,c.id,unit(X/w),unit(Y/h));
+    }
+    send(kind,c.id,x,y);
   }
   function move(name,x,y) {
     const c=contacts.get(name);
@@ -265,11 +317,14 @@
     const c=contacts.get(name);
     if(!c) return;
     contacts.delete(name);
-    send(2,c.id,x??c.x,y??c.y);
+    contactPacket(2,c,x??c.x,y??c.y);
   }
   function clearInputs(interrupt=false) {
-    if(interrupt)send(3,0);
-    else for(const id of contacts.keys())release(id);
+    if(!touchMode){
+      for(const k of keys)raw(5,desktopCodes.indexOf(k));
+      dx=dy=0;pointer=null;
+    }else for(const id of contacts.keys())release(id);
+    if(interrupt)raw(3,0);
     contacts.clear();keys.clear();
   }
   const coordinate=e=>{
@@ -278,7 +333,7 @@
   };
   canvas.oncontextmenu=e=>e.preventDefault();
   canvas.onpointerdown=e=>{
-    if(e.button!==0 || !playing())return;
+    if(!touchMode||e.button!==0 || !playing())return;
     e.preventDefault();tray(false);
     if(!muted && current.audio?.state==='suspended') audioOn(current);
     canvas.focus({preventScroll:true});
@@ -293,7 +348,85 @@
   window.addEventListener('pagehide',()=>finish('intro'));
   window.addEventListener('resize',()=>{if(contacts.size)clearInputs();});
 
-  // Mirror the 1920x1080 layout used by FTouchLayout in the game.
+  // Determined once per session. An iPhone in landscape remains a touch device.
+  const desktopCodes='KeyW KeyA KeyS KeyD ShiftLeft Space Enter Escape ArrowUp ArrowDown ArrowLeft ArrowRight KeyQ KeyE KeyH KeyZ KeyJ KeyL KeyV KeyM KeyP Digit1 Digit2 Backspace MouseLeft MouseRight ScrollUp ScrollDown KeyR KeyF KeyC KeyT Tab KeyB KeyG KeyX KeyO KeyN KeyI KeyY Digit3 Digit4 Digit5 Digit6 Digit7 Digit8 KeyK KeyU F1'.split(' ');
+  let dx=0,dy=0,pointer=null,pendingMouse=false,lastMouse=0;
+  const canAim=()=>playing()&&$('tray').hidden&&!$('guide').open;
+  function desktopKey(k,down){
+    if(down&&!canAim())return;
+    const index=desktopCodes.indexOf(k);
+    if(index<0||keys.has(k)===down)return;
+    if(down)keys.add(k);else keys.delete(k);
+    raw(down?4:5,index);
+  }
+  function cursor(e){
+    const [x,y]=coordinate(e);
+    return [unit(x/1920),unit(y/1080)];
+  }
+  function mouseTick(t){
+    pendingMouse=false;
+    if(!canAim()){pointer=null;dx=dy=0;return;}
+    if(t-lastMouse<15){pendingMouse=true;requestAnimationFrame(mouseTick);return;}
+    lastMouse=t;
+    if(pointer){raw(7,0,...pointer);pointer=null;}
+    const signed=n=>32768+Math.max(-2048,Math.min(2048,Math.round(n)));
+    if(dx||dy)raw(6,0,signed(dx),signed(dy));
+    dx=dy=0;
+  }
+  if(!touchMode){
+    $('helpText').textContent='Press Enter for Play Mission. Survive the ambush and reach the streetcar to open the city.';
+    $('guide').querySelector('dl').innerHTML='<dt>Move</dt><dd>W A S D · Shift to sprint</dd><dt>Look</dt><dd>Mouse or arrow keys</dd><dt>Fire / aim</dt><dd>Left / right mouse button</dd><dt>Gear</dt><dd>Q to swap · H to holster</dd><dt>Interact</dt><dd>E to talk or drive</dd><dt>Pause</dt><dd>P or Esc</dd>';
+    $('deskHint').hidden=false;
+    $('lock').hidden=!canvas.requestPointerLock;
+    $('lock').onclick=async()=>{
+      tray(false);canvas.focus({preventScroll:true});
+      try{await canvas.requestPointerLock();}catch{}
+    };
+    const desktopEvent=(e,down)=>{
+      const k=e.code==='ShiftRight'?'ShiftLeft':e.code;
+      if(!desktopCodes.includes(k)||!playing()||(!keys.has(k)&&(!canAim()||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('button'))))return;
+      if(k==='Tab'&&!document.pointerLockElement&&(e.shiftKey||e.target!==canvas))return;
+      e.preventDefault();if(!e.repeat)desktopKey(k,down);
+    };
+    window.addEventListener('keydown',e=>desktopEvent(e,true));
+    window.addEventListener('keyup',e=>desktopEvent(e,false));
+    let lastPoint=null,wheelAt=-1000;
+    canvas.onpointerleave=()=>{lastPoint=null;};
+    document.addEventListener('pointerlockchange',()=>{lastPoint=null;dx=dy=0;});
+    canvas.onpointermove=e=>{
+      if(!canAim()){lastPoint=null;return;}
+      if(!document.pointerLockElement){
+        pointer=cursor(e);
+        if(lastPoint){
+          dx+=e.clientX-lastPoint.x;dy+=e.clientY-lastPoint.y;
+        }
+        lastPoint={x:e.clientX,y:e.clientY};
+      }else{dx+=e.movementX||0;dy+=e.movementY||0;}
+      if(!pendingMouse){pendingMouse=true;requestAnimationFrame(mouseTick);}
+    };
+    canvas.onpointerdown=e=>{
+      if(!playing()||![0,2].includes(e.button))return;
+      e.preventDefault();canvas.focus({preventScroll:true});
+      if(!$('tray').hidden){tray(false);return;}
+      if(!document.pointerLockElement){
+        canvas.setPointerCapture(e.pointerId);
+        raw(7,0,...cursor(e));pointer=null;
+      }
+      desktopKey(e.button===0?'MouseLeft':'MouseRight',true);
+    };
+    canvas.onpointerup=e=>desktopKey(e.button===0?'MouseLeft':'MouseRight',false);
+    canvas.onpointercancel=()=>clearInputs();
+    canvas.onwheel=e=>{
+      e.preventDefault();
+      if(performance.now()-wheelAt<115||!e.deltaY)return;
+      wheelAt=performance.now();
+      const k=e.deltaY<0?'ScrollUp':'ScrollDown';
+      desktopKey(k,true);desktopKey(k,false);
+    };
+    return;
+  }
+  // A paired keyboard can still steer in touch mode.
+
   const buttons={
     Enter:[476,615],Escape:[1713,117],KeyQ:[1711,520],KeyH:[1711,285],
     KeyE:[1325,616],KeyZ:[1334,859]
@@ -327,7 +460,7 @@
       } else {
         lastMove=time;
         for(const c of contacts.values())if(c.pending){
-          send(1,c.id,c.x,c.y);c.pending=false;
+          contactPacket(1,c,c.x,c.y);c.pending=false;
         }
       }
     });

@@ -1,0 +1,17 @@
+{
+  "id": "/playground/bayou-heat/",
+  "start_url": "/playground/bayou-heat/",
+  "scope": "/playground/",
+  "name": "Bayou Heat",
+  "short_name": "Bayou Heat",
+  "display": "fullscreen",
+  "background_color": "#071320",
+  "theme_color": "#071320",
+  "icons": [
+    {
+      "src": "/playground/bayou-heat/icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d0917">
   <title>Bayou Heat · After Dark | Barcanto Playground</title>
-  <link rel="stylesheet" href="./style.css?v=f0f37b85a">
-  <script defer src="./player.js?v=f0f37b85a"></script>
+  <link rel="stylesheet" href="./style.css?v=85400fae1">
+  <script defer src="./player.js?v=85400fae1"></script>
 </head>
 <body data-state="intro">
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -31,6 +31,7 @@
             <button class="cta" id="start"><svg><use href="#play"/></svg>Start game</button>
             <button class="guide">How to play</button>
           </div>
+          <p id="deskHint" hidden>Keyboard &amp; mouse <b>·</b> Enter to begin <b>·</b> P to pause</p>
           <div class="facts">Free <b>·</b> One player at a time <b>·</b> Up to 20 min</div>
           <p class="advisory">Fresh start each visit. Contains gun violence and blood.</p>
         </div>
@@ -49,6 +50,7 @@
       <div id="tray" hidden>
         <span id="clock"></span>
         <button id="audio"><svg><use href="#speaker"/></svg><span>Mute</span></button>
+        <button id="lock" hidden>Capture mouse</button>
         <button id="full" hidden><svg><use href="#expand"/></svg><span>Full screen</span></button>
         <button class="guide">Controls</button>
         <button id="leave" aria-label="Back to Playground">Exit game</button>
@@ -58,7 +60,7 @@
     <p class="rotate"><svg><use href="#phone"/></svg> Turn sideways for a bigger view</p>
     <dialog id="guide" aria-labelledby="helpTitle">
       <h2 id="helpTitle">How to play</h2>
-      <p>Tap <strong>Play Mission</strong> in the game. Survive the ambush and reach the streetcar to open the city.</p>
+      <p id="helpText">Tap <strong>Play Mission</strong> in the game. Survive the ambush and reach the streetcar to open the city.</p>
       <dl>
         <dt>Move</dt><dd>Left stick or <strong>W A S D</strong></dd>
         <dt>Look</dt><dd>Drag on the right or use <strong>arrow keys</strong></dd>

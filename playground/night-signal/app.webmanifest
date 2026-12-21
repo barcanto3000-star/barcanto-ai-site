@@ -1,0 +1,17 @@
+{
+  "id": "/playground/night-signal/",
+  "start_url": "/playground/night-signal/",
+  "scope": "/playground/",
+  "name": "Night Signal",
+  "short_name": "Night Signal",
+  "display": "fullscreen",
+  "background_color": "#071320",
+  "theme_color": "#071320",
+  "icons": [
+    {
+      "src": "/playground/night-signal/icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
