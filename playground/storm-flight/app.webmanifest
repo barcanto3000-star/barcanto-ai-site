@@ -1,0 +1,17 @@
+{
+  "id": "/playground/storm-flight/",
+  "start_url": "/playground/storm-flight/",
+  "scope": "/playground/",
+  "name": "Storm Flight",
+  "short_name": "Storm Flight",
+  "display": "fullscreen",
+  "background_color": "#0b1925",
+  "theme_color": "#0b1925",
+  "icons": [
+    {
+      "src": "/playground/storm-flight/icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
