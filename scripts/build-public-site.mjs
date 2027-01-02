@@ -69,7 +69,7 @@ for (const file of files) {
   mkdirSync(join(destination, '..'), { recursive: true });
   copyFileSync(join(root, file), destination);
 }
-for (const dir of ['playground', 'playground-assets', 'playground-media', 'brand', 'jelly-lab']) {
+for (const dir of ['playground', 'playground-assets', 'playground-media', 'brand', 'jelly-lab', 'websites']) {
   cpSync(join(root, dir), join(output, dir), { recursive: true });
 }
 writeFileSync(join(output, '.nojekyll'), '');
